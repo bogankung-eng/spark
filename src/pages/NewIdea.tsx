@@ -1,8 +1,9 @@
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useCallback, useContext, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { store } from '../lib/store'
 import type { IdeaStatus, IdeaType } from '../types/idea'
 import { TYPE_META } from '../types/idea'
+import { DraftContext } from '../lib/draft'
 
 const TYPE_KEYS = Object.keys(TYPE_META) as IdeaType[]
 
@@ -11,6 +12,7 @@ const fieldClass =
 
 export default function NewIdea() {
   const navigate = useNavigate()
+  const { setDraft } = useContext(DraftContext)
   const [type, setType] = useState<IdeaType>('note')
   const [content, setContent] = useState('')
   const [url, setUrl] = useState('')
@@ -22,7 +24,7 @@ export default function NewIdea() {
 
   const canSave = content.trim().length > 0
 
-  function save() {
+  const save = useCallback(() => {
     if (!canSave) return
     const tags = tagsText
       .split(/[,，\s]+/)
@@ -39,7 +41,12 @@ export default function NewIdea() {
       source: source.trim() || null,
     })
     navigate('/')
-  }
+  }, [canSave, type, content, url, note, tagsText, source, starred, status, navigate])
+
+  useEffect(() => {
+    setDraft({ save, canSave })
+    return () => setDraft({ save: null, canSave: false })
+  }, [save, canSave, setDraft])
 
   return (
     <div className="page-enter mx-auto flex min-h-full max-w-md flex-col px-4 pb-28 pt-6">
@@ -137,14 +144,6 @@ export default function NewIdea() {
           <option value="parked" className="bg-white text-body">搁置</option>
         </select>
       </div>
-
-      <button
-        onClick={save}
-        disabled={!canSave}
-        className="pressable mt-8 w-full rounded-2xl bg-ink py-3 text-sm font-medium text-white disabled:opacity-30"
-      >
-        保存灵感
-      </button>
 
     </div>
   )

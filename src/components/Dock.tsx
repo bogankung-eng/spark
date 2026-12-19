@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
+import { useDraft } from '../lib/draft'
 
 function FeedIcon() {
   return (
@@ -26,10 +27,21 @@ function PlusIcon() {
   )
 }
 
+function CheckIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 12.5l4.2 4.2L19 7" />
+    </svg>
+  )
+}
+
 export default function Dock() {
   const { pathname } = useLocation()
+  const { draft } = useDraft()
+  const { save, canSave } = draft
   const isHome = pathname === '/'
   const isStar = pathname.startsWith('/starred')
+  const isNew = pathname === '/new'
 
   return (
     <nav className="dock-nav fixed left-1/2 z-20 w-[calc(100%-2.5rem)] max-w-md -translate-x-1/2">
@@ -47,13 +59,25 @@ export default function Dock() {
           </span>
         </Link>
 
-        <Link
-          to="/new"
-          aria-label="新增灵感"
-          className="pressable flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-white shadow-dock"
-        >
-          <PlusIcon />
-        </Link>
+        {isNew ? (
+          <button
+            type="button"
+            aria-label="保存灵感"
+            disabled={!canSave}
+            onClick={save ?? undefined}
+            className="pressable flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-white shadow-dock disabled:cursor-not-allowed disabled:opacity-30"
+          >
+            <CheckIcon />
+          </button>
+        ) : (
+          <Link
+            to="/new"
+            aria-label="新增灵感"
+            className="pressable flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-white shadow-dock"
+          >
+            <PlusIcon />
+          </Link>
+        )}
 
         <Link
           to="/starred"
