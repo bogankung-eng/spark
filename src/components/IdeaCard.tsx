@@ -15,7 +15,7 @@ export default function IdeaCard({ idea, index = 0 }: { idea: Idea; index?: numb
     <Link
       to={`/idea/${idea.id}`}
       className="glass pressable card-enter block rounded-3xl p-4 shadow-glass"
-      style={{ animationDelay: `${Math.min(index, 8) * 55}ms` }}
+      style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }}
     >
       <div className="flex items-center gap-2 text-xs font-normal">
         <span className="inline-flex h-6 items-center rounded-full bg-black/5 px-2 text-sub">

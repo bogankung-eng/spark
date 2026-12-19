@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom'
 import { store } from '../lib/store'
 import type { IdeaStatus, IdeaType } from '../types/idea'
 import { TYPE_META } from '../types/idea'
-import Dock from '../components/Dock'
 
 const TYPE_KEYS = Object.keys(TYPE_META) as IdeaType[]
 
@@ -147,7 +146,6 @@ export default function NewIdea() {
         保存灵感
       </button>
 
-      <Dock />
     </div>
   )
 }

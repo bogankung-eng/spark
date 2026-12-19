@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { store } from '../lib/store'
 import IdeaCard from '../components/IdeaCard'
-import Dock from '../components/Dock'
 
 export default function Starred() {
   const [ideas, setIdeas] = useState(() => store.list())
@@ -22,7 +21,6 @@ export default function Starred() {
         )}
       </div>
 
-      <Dock />
     </div>
   )
 }

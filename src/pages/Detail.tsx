@@ -3,7 +3,6 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { store } from '../lib/store'
 import type { IdeaStatus } from '../types/idea'
 import { TYPE_META, STATUS_META } from '../types/idea'
-import Dock from '../components/Dock'
 
 const STATUS_KEYS = Object.keys(STATUS_META) as IdeaStatus[]
 
@@ -121,7 +120,6 @@ export default function Detail() {
         删除这条灵感
       </button>
 
-      <Dock />
     </div>
   )
 }

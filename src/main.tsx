@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import NewIdea from './pages/NewIdea'
 import Detail from './pages/Detail'
 import Starred from './pages/Starred'
+import Dock from './components/Dock'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
@@ -16,6 +17,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <Route path="/idea/:id" element={<Detail />} />
         <Route path="/starred" element={<Starred />} />
       </Routes>
+      <Dock />
     </HashRouter>
   </React.StrictMode>,
 )

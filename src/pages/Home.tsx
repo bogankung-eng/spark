@@ -3,7 +3,6 @@ import { store } from '../lib/store'
 import type { IdeaStatus, IdeaType } from '../types/idea'
 import { TYPE_META, STATUS_META } from '../types/idea'
 import IdeaCard from '../components/IdeaCard'
-import Dock from '../components/Dock'
 
 const TYPE_OPTIONS: Array<{ value: IdeaType | 'all'; label: string }> = [
   { value: 'all', label: '全部' },
@@ -101,7 +100,6 @@ export default function Home() {
         )}
       </div>
 
-      <Dock />
     </div>
   )
 }
