@@ -43,7 +43,7 @@ export default function NewIdea() {
   }
 
   return (
-    <div className="mx-auto flex min-h-full max-w-md flex-col px-4 pb-28 pt-6">
+    <div className="page-enter mx-auto flex min-h-full max-w-md flex-col px-4 pb-28 pt-6">
       <header className="flex items-center justify-between">
         <button onClick={() => navigate(-1)} className="text-sm text-sub">
           ← 返回

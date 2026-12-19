@@ -45,7 +45,7 @@ export default function Home() {
   }, [ideas, query, type, status, onlyStar])
 
   return (
-    <div className="mx-auto flex min-h-full max-w-md flex-col px-4 pb-28 pt-6">
+    <div className="page-enter mx-auto flex min-h-full max-w-md flex-col px-4 pb-28 pt-6">
       <header className="flex items-baseline justify-between">
         <h1 className="text-xl font-semibold tracking-tight text-ink">Spark</h1>
         <span className="text-xs font-normal text-sub">{ideas.length} 条灵感</span>
@@ -93,11 +93,11 @@ export default function Home() {
 
       <div className="mt-4 flex flex-col gap-3">
         {filtered.length === 0 ? (
-          <div className="mt-16 text-center text-sm text-sub">
+          <div className="card-enter mt-16 text-center text-sm text-sub">
             这里还没有灵感，点中间按钮记下第一条。
           </div>
         ) : (
-          filtered.map((idea) => <IdeaCard key={idea.id} idea={idea} />)
+          filtered.map((idea, i) => <IdeaCard key={idea.id} idea={idea} index={i} />)
         )}
       </div>
 

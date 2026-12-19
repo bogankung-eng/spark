@@ -9,12 +9,13 @@ function formatTime(iso: string): string {
   return `${d.getFullYear()}-${m}-${day}`
 }
 
-export default function IdeaCard({ idea }: { idea: Idea }) {
+export default function IdeaCard({ idea, index = 0 }: { idea: Idea; index?: number }) {
   const meta = TYPE_META[idea.type]
   return (
     <Link
       to={`/idea/${idea.id}`}
-      className="glass pressable block rounded-3xl p-4 shadow-glass"
+      className="glass pressable card-enter block rounded-3xl p-4 shadow-glass"
+      style={{ animationDelay: `${Math.min(index, 8) * 55}ms` }}
     >
       <div className="flex items-center gap-2 text-xs font-normal">
         <span className="inline-flex h-6 items-center rounded-full bg-black/5 px-2 text-sub">

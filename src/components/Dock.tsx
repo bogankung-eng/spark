@@ -33,21 +33,24 @@ export default function Dock() {
 
   return (
     <nav className="fixed bottom-5 left-1/2 z-20 w-[calc(100%-2.5rem)] max-w-md -translate-x-1/2">
-      <div className="glass flex items-center justify-around rounded-3xl px-3 py-2.5 shadow-dock">
+      <div className="glass flex h-16 items-center justify-around gap-2 rounded-[28px] shadow-dock">
         <Link
           to="/"
           aria-label="灵感流"
-          className={`flex flex-1 items-center justify-center rounded-2xl py-2 transition-colors ${
-            isHome ? 'text-ink' : 'text-sub'
+          className={`dock-item flex h-full flex-1 items-center justify-center ${
+            isHome ? 'active text-ink' : 'text-sub'
           }`}
         >
-          <FeedIcon />
+          <span className="dock-pill" />
+          <span className="dock-icon">
+            <FeedIcon />
+          </span>
         </Link>
 
         <Link
           to="/new"
           aria-label="新增灵感"
-          className="pressable flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white shadow-dock"
+          className="pressable flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-white shadow-dock"
         >
           <PlusIcon />
         </Link>
@@ -55,11 +58,14 @@ export default function Dock() {
         <Link
           to="/starred"
           aria-label="收藏"
-          className={`flex flex-1 items-center justify-center rounded-2xl py-2 transition-colors ${
-            isStar ? 'text-ink' : 'text-sub'
+          className={`dock-item flex h-full flex-1 items-center justify-center ${
+            isStar ? 'active text-ink' : 'text-sub'
           }`}
         >
-          <StarIcon />
+          <span className="dock-pill" />
+          <span className="dock-icon">
+            <StarIcon />
+          </span>
         </Link>
       </div>
     </nav>
