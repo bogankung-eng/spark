@@ -1,0 +1,10 @@
+{
+  "name": "Spark",
+  "short_name": "Spark",
+  "description": "随手记录灵感：一句话、一条链接、一个仓库、一件事。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#FAF9F6",
+  "icons": []
+}

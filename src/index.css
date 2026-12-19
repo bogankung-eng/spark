@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 700px at 15% -10%, rgba(255, 255, 255, 0.9), transparent 60%),
+    radial-gradient(1000px 600px at 110% 20%, rgba(220, 220, 224, 0.55), transparent 55%),
+    #F4F3F0;
+  color: #1C1C1F;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+input, textarea, select, button {
+  font: inherit;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.pressable {
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.pressable:active {
+  transform: scale(0.98);
+  box-shadow: 0 6px 18px rgba(30,30,35,0.16), inset 0 1px 0 rgba(255,255,255,0.7);
+}
