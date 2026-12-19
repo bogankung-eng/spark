@@ -55,7 +55,7 @@ export default function Home() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="搜索内容、链接、标签…"
-        className="glass mt-4 w-full rounded-2xl px-3.5 py-2.5 text-sm text-body outline-none placeholder:text-faint focus:border-black/15"
+        className="glass mt-4 w-full rounded-2xl px-3.5 py-2.5 text-base text-body outline-none placeholder:text-faint focus:border-black/15"
       />
 
       <div className="glass mt-3 flex flex-wrap gap-2 rounded-2xl p-2">

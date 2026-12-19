@@ -18,10 +18,16 @@ body {
   color: #1C1C1F;
   -webkit-font-smoothing: antialiased;
   font-variant-numeric: tabular-nums;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 input, textarea, select, button {
   font: inherit;
+}
+
+input, textarea, select {
+  font-size: 16px;
 }
 
 .glass {
@@ -34,7 +40,7 @@ input, textarea, select, button {
 
 /* ---------- 页面切换 ---------- */
 .page-enter {
-  animation: pageIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pageIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 @keyframes pageIn {
   from {
@@ -43,13 +49,13 @@ input, textarea, select, button {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 /* ---------- 卡片入场（逐条上移淡入） ---------- */
 .card-enter {
-  animation: cardIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cardIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 @keyframes cardIn {
   from {
@@ -58,7 +64,7 @@ input, textarea, select, button {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
@@ -73,6 +79,10 @@ input, textarea, select, button {
   transform: scale(0.96);
   transition-duration: 0.1s;
   box-shadow: 0 6px 18px rgba(30,30,35,0.16), inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+.dock-nav {
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
 }
 
 /* ---------- Dock 选中高亮胶囊 ---------- */

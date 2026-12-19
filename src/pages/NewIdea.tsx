@@ -8,7 +8,7 @@ import Dock from '../components/Dock'
 const TYPE_KEYS = Object.keys(TYPE_META) as IdeaType[]
 
 const fieldClass =
-  'glass w-full rounded-2xl px-3.5 py-2.5 text-sm text-body outline-none placeholder:text-faint focus:border-black/15'
+  'glass w-full rounded-2xl px-3.5 py-2.5 text-base text-body outline-none placeholder:text-faint focus:border-black/15'
 
 export default function NewIdea() {
   const navigate = useNavigate()

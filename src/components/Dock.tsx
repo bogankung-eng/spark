@@ -32,7 +32,7 @@ export default function Dock() {
   const isStar = pathname.startsWith('/starred')
 
   return (
-    <nav className="fixed bottom-5 left-1/2 z-20 w-[calc(100%-2.5rem)] max-w-md -translate-x-1/2">
+    <nav className="dock-nav fixed left-1/2 z-20 w-[calc(100%-2.5rem)] max-w-md -translate-x-1/2">
       <div className="glass flex h-16 items-center justify-around gap-2 rounded-[28px] shadow-dock">
         <Link
           to="/"
